@@ -281,6 +281,7 @@ const U = {
              'Upit je primljen. Javićemo vam se {via} u toku radnog dana i dogovoriti termin izlaska.'),
   byPhone: L('по телефону','by phone','telefonom'), inApp: L('в {a}','on {a}','na {a}'),
   call: L('Позвонить:','Call:','Pozovite:'), infEdge: L('край инфинити','infinity edge','infiniti ivica'),
+  title: L('Цена бассейна — Montegrator','Pool price calculator — Montegrator','Cijena bazena — Montegrator'),
   svgTop: L('Схема бассейна, вид сверху','Pool plan, view from above','Šema bazena, pogled odozgo')
 };
 const u = (k, p={}) => tr(U[k]).replace(/\{(\w+)\}/g, (_,x)=>p[x] ?? '');
@@ -627,7 +628,7 @@ function sendLead(){
 /* ================= ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ================= */
 const langBox = document.getElementById('lang');
 function setLang(lg){
-  LANG = lg; document.documentElement.lang = lg==='me' ? 'sr-Latn-ME' : lg;
+  LANG = lg; document.documentElement.lang = lg==='me' ? 'sr-Latn-ME' : lg; document.title = u('title');
   try{ localStorage.setItem('mg_lang', lg); }catch(e){}
   try{ const url = new URL(location.href); url.searchParams.set('lang', lg); history.replaceState(null,'',url); }catch(e){}
   langBox.innerHTML = LANGS.map(x=>`<button type="button" data-lang="${x}" aria-pressed="${x===LANG}">${x.toUpperCase()}</button>`).join('');
